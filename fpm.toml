@@ -1,0 +1,20 @@
+name = "E_data"
+version = "0.0.1"
+license = "FREE"
+author = ["Robert Singleterry"]
+maintainer = "robert.c.singleterry@gmail.com"
+copyright = "2024 Robert Singleterry"
+
+[dependencies]
+kind_parameters  = { git = "git@gitlab.larc.nasa.gov:singleterry/kind_parameters.git"  }
+H_data           = { git = "git@gitlab.larc.nasa.gov:singleterry/H_data.git"           }
+read_coeff       = { git = "git@gitlab.larc.nasa.gov:singleterry/read_coeff.git"       }
+read_mcnp        = { git = "git@gitlab.larc.nasa.gov:singleterry/read_mcnp.git"        }
+statistical_math = { git = "git@gitlab.larc.nasa.gov:singleterry/statistical_math.git" }
+
+[[test]]
+name = "test"
+source-dir = "test"
+main = "test.f90"
+[dev-dependencies]
+sato_coeff_data  = { git = "git@gitlab.larc.nasa.gov:singleterry/sato_coeff_data.git"  }
