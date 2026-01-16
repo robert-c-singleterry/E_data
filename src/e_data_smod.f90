@@ -10,10 +10,22 @@ Contains
 !
   Module Procedure Generate_Data
 !
+     Use coeff_data_mod
+     Use h_data_mod
+!
+     Type ( Coeff_Data ) :: CD
+     Type ( H_Data )     :: HD
+!
+     Success = .false.
+!
+     Success = HD%Generate_Data ( DIR, FILE, Tally_Num, debug )
      Call ED%Initialize ( CD )
      Call ED%Get_Weights_H ( HD, EFFFILE )
      ED%E_Organ = ED%W_Organ * ED%H_Organ
      ED%E = ED%E_Organ%Sum_Reduce_21 ( .true., .false. )
+!
+     ED%E_set = .true.
+     Success = ED%E_set
 !
   End Procedure Generate_Data
 !

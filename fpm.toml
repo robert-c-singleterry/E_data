@@ -18,3 +18,4 @@ source-dir = "test"
 main = "test.f90"
 [dev-dependencies]
 sato_coeff_data  = { git = "git@gitlab.com:robert.singleterry-group/sato_coeff_data.git"  }
+cla              = { git = "git@gitlab.com:robert.singleterry-group/cla.git"              }

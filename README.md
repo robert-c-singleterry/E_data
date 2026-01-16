@@ -78,6 +78,13 @@ Objects created
 - E_Data
 
 Public functions
+- Generate_Data ( DIR, FILE, EFFFILE, Tally_Num, debug )
+   * DIR      - char(len=*): the directory where the sato coefficient data exists
+   * FILE     - char(len=*): the MCTAL file name
+   * EFFFILE  - char(len=*): the effective.dat file name
+   * Tally_Num - ikind: The starting tally number for the tallies of interest in the MCTAL file
+   * debug     - logical: debug output flag
+   * Results   - logical: .true. if sucessful, .false. if not
 - get_Number_Eff_Organs ( )
    * Results - ikind: the number of reduced effective.dat organs
 - get_Number_Sato_Organs ( )
@@ -144,25 +151,17 @@ Public functions
    * Results - rkind: the standard deviation effective dose for each effective.dat gender
 
 Public subroutines
-- Generate_Data ( CD, HD, EFFFILE )
-   * CD - (Coeff_Data): the coefficient data from Sato
-   * HD - (H_Data): The dose equivlent data 
 
 # Use
 
 ```fortran
 Use kind_parameters_mod
-Use coeff_data_mod
-Use mcnp_data_mod
-Use h_data_mod
+Use e_data_mod
 !
-Integer(KIND=ikind)                            :: Base_Tally_Number, gender
+Integer(KIND=ikind)                            :: Tally_Number, gender
 Character(LEN=1024)                            :: DIR, FILE
 Character(LEN=1024), Allocatable, Dimension(:) :: EFFFILE
-Logical                                        :: debug = .true.
-Type ( Coeff_Data )                            :: CD
-Type ( MCNP_Data )                             :: MD
-Type ( H_Data )                                :: HD
+Logical                                        :: Success, debug = .true.
 Type ( E_Data )                                :: ED
 !
 ! Get the base tally number to get data from ( 0 means tally numbers < 1000, 1000 means tally numbers between 1000 and 2000, etc )
@@ -170,10 +169,7 @@ Type ( E_Data )                                :: ED
 ! Get MCNP mctal file name ( FILE )
 ! Get effective.dat file for male and female, Allocate ( EFFFILE(2) )
 !
-Call CD%Get_Coeff_Data ( DIR, debug )
-Call MD%Get_MCNP_Data ( FILE, CD, Base_Tally_Number, debug )
-Call HD%Generate_Data ( CD, MD )
-Call ED%Generate_Data ( CD, HD, EFFFILE )
+Success = ED%Generate_Data ( DIR, FILE, EFFFILE, Tally_Num, debug )
 !
 Do gender = 1, ED%get_Number_Genders()
    Write (*,*) ED%get_Gender_Name(gender), ED%get_E_Mean(gender), ED%get_E_STD(gender)
@@ -194,5 +190,4 @@ End Do
 
 # Left to do
 
-1. add cla to test.f90
-2. add more Sato organs to the effective.dat organs - currently a 1 to 1 organ match
+1. add more Sato organs to the effective.dat organs - currently a 1 to 1 organ match which is not accurate!

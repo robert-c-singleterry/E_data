@@ -8,9 +8,9 @@ Module e_data_mod
 !    E       = pSv
 !
   Use kind_parameters_mod
-  Use statistical_math_data_mod
-  Use h_data_mod
   Use coeff_data_mod
+  Use h_data_mod
+  Use statistical_math_data_mod
 !
   Implicit None
 !
@@ -29,6 +29,8 @@ Module e_data_mod
      Character(LEN=16),   Allocatable, Dimension(:,:) :: Eff_Organ_Names                      ! Number_Eff_Organs, Number_Genders
      Character(LEN=64),   Allocatable, Dimension(:,:) :: Organ_Names                          ! Number_Eff_Organs, Number_Genders
      Character(LEN=6),    Allocatable, Dimension(:)   :: Gender_Names                         !                    Number_Genders
+!
+     Logical                                          :: E_set = .false.
 !
      Type ( Statistical_Math_Data_2 )                 :: W_Organ, H_Organ, E_Organ            ! Number_Eff_Organs, Number_Genders
      Type ( Statistical_Math_Data_1 )                 :: E                                    !                    Number_Genders
@@ -76,13 +78,15 @@ Module e_data_mod
 ! Generate the E values
 !****************************************************************************************************
 !
-     Module Subroutine Generate_Data ( ED, CD, HD, EFFFILE )
+     Module Function Generate_Data ( ED, DIR, FILE, EFFFILE, Tally_Num, debug ) Result ( Success )
        Implicit None
        Class ( E_Data ),                            Intent(inout) :: ED
-       Type  ( Coeff_Data ),                        Intent(in)    :: CD
-       Type  ( H_Data ),                            Intent(in)    :: HD
+       Character(LEN=*),                            Intent(in)    :: DIR, FILE
        Character(LEN=*), Allocatable, Dimension(:), Intent(in)    :: EFFFILE
-     End Subroutine Generate_Data
+       Integer(KIND=ikind),                         Intent(in)    :: Tally_Num
+       Logical,                                     Intent(in)    :: debug
+       Logical                                                    :: Success
+     End Function Generate_Data
 !
      Module Subroutine Initialize ( ED, CD )
        Implicit None
