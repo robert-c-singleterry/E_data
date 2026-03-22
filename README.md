@@ -152,6 +152,12 @@ Public functions
 
 Public subroutines
 
+- none
+
+Public Data
+
+- none
+
 # Use
 
 ```fortran
@@ -171,9 +177,13 @@ Type ( E_Data )                                :: ED
 !
 Success = ED%Generate_Data ( DIR, FILE, EFFFILE, Tally_Num, debug )
 !
-Do gender = 1, ED%get_Number_Genders()
-   Write (*,*) ED%get_Gender_Name(gender), ED%get_E_Mean(gender), ED%get_E_STD(gender)
-End Do
+If ( Success ) Then
+   Do gender = 1, ED%get_Number_Genders()
+      Write (*,*) ED%get_Gender_Name(gender), ED%get_E_Mean(gender), ED%get_E_STD(gender)
+   End Do
+Else
+   Write (*,*) 'An error occured in generating thge Effective Dose Data'
+End If
 ```
 
 # Called Objects
