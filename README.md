@@ -91,8 +91,14 @@ Public functions
    * Results - ikind: the number of Sato organs
 - get_Number_Genders ( )
    * Results - ikind: the number of genders
-- get_Eff_Organs_Name_4 ( )
-- get_Eff_Organ_Name ( )
+- get_Eff_Organs_Name_4 (  organ, gender )
+   * organ   - ikind: the index of the effective.dat organ wanted
+   * gender  - ikind: the index of the gender wanted
+   * Results - char(len=4): 4 character abbrivation of the organ name
+- get_Eff_Organ_Name ( organ, gender )
+   * organ   - ikind: the index of the effective.dat organ wanted
+   * gender  - ikind: the index of the gender wanted
+   * Results - char(len=16): 16 character full organ name
 - get_Gender_Name ( gender )
    * gender  - ikind: the index of the genbder wanted
    * Results - char(len=6): the name of the gender: Male or Female
