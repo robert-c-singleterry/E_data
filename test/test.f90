@@ -156,8 +156,8 @@ Program test
 ! Read MCTAL file (MeV,particles/cm^2)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
-  Call MD%Get_MCNP_Data ( FILE, CD, 0_ikind, debug )
-  B = MD%get_Flux ( CD  )
+  Call MD%Get_MCNP_Data ( FILE, 0_ikind, debug )
+  B = MD%get_Flux (     )
   Call B%get_Mean ( B2M )
   Call B%get_STD  ( B2S )
 !
@@ -212,7 +212,7 @@ Program test
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
   Success = HD%Generate_Data ( DIR, FILE, 0_ikind, debug )
-  H = CD%get_H ( ) * MD%get_Flux ( CD )
+  H = CD%get_H ( ) * MD%get_Flux()
   Call H%get_Mean ( D4M )
   Call H%get_STD  ( D4S )
 !
@@ -352,7 +352,7 @@ Program test
 !
 ! Test tH4M/S against HD%get_H
 !
-  D = CD%get_H() * MD%get_Flux(CD)
+  D = CD%get_H() * MD%get_Flux()
   Do gender = 1, CD%get_Number_Genders()
      Do organ = 1, CD%get_Number_Organs()
         Do particle = 1, CD%get_Number_Particles()
